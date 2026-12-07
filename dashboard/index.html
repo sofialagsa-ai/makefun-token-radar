@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Launch Radar — pre-token protocols ranked by implied value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header>
+<h1>Token Launch <span>Radar</span></h1>
+<p class="sub">Protocols whose DefiLlama record carries <b>no token yet</b>, ranked by what a launch
+would plausibly be worth — and how to farm each one before it happens. Built from a frozen
+DefiLlama snapshot; this page works fully offline and makes no network calls.</p>
+<div class="kpis" id="kpis"></div>
+</header>
+<main>
+<section class="card"><h2>Top movers — 7-day TVL momentum</h2><div class="movers" id="movers"></div></section>
+<div class="controls">
+<input id="q" type="search" placeholder="Search protocol, category or chain…">
+<select id="cat"><option value="">All categories</option></select>
+<select id="sig"><option value="">All signals</option><option>strong</option><option>watch</option><option>early</option></select>
+<select id="minTvl"><option value="0">Any TVL</option><option value="10000000">$10M+</option><option value="50000000">$50M+</option><option value="100000000">$100M+</option></select>
+<label class="wl"><input id="wlOnly" type="checkbox"> Watchlist only</label>
+</div>
+<table><thead><tr>
+<th data-k="rank">#</th><th data-k="name">Protocol</th><th data-k="category">Category</th>
+<th data-k="tvl_usd" class="num">TVL</th><th data-k="change_7d_pct" class="num">7d %</th>
+<th data-k="chain_count" class="num">Chains</th>
+<th data-k="implied_value_usd" class="num">Implied value</th><th data-k="radar_score" class="num">Score</th><th>Signal</th>
+</tr></thead><tbody id="tbody"></tbody></table>
+<p class="mut" id="count"></p>
+<section class="card" id="detail"></section>
+<section class="card"><h2>How the ranking works</h2>
+<p>Every figure comes from the snapshot itself — nothing is hand-picked, and no protocol name is special-cased.</p>
+<p><code>implied value = TVL × category multiple × growth × momentum × breadth × maturity</code></p>
+<ul>
+<li><b>Category multiple</b> — median market-cap / TVL of protocols in the same category that already trade a token, fitted from the snapshot on every run (a category needs 5 traded samples, else the global median is used), winsorised to 0.02–3.0.</li>
+<li><b>Growth</b> — 7-day TVL change, clamped to −60%…+120%, weighted 0.35. <b>Momentum</b> — the sealed snapshot carries no 1-day change, so momentum is re-derived from the same 7-day change with a tight ±20% clamp, weighted 0.50: a capped amplifier of the week's direction, not an invented daily figure.</li>
+<li><b>Breadth</b> — +2% per extra chain beyond the first, up to 10. <b>Maturity</b> — rises from 0.90 to 1.10 over the first three years a protocol is tracked, counted from its listing date to the snapshot date.</li>
+<li><b>Pre-token filter</b> — the record must carry no token (no CoinGecko id, no symbol, no market cap), and wrapped, staked or bridged products of tokens that already trade are left out by the house definition: Bridge, Canonical Bridge, Liquid Staking, Liquid Restaking, Restaked BTC and CEX categories, whole-word wrapped/staked/staking names, version-suffix names and exchange-prefixed names. Every protocol on the snapshot's watchlist is ranked, whatever the filters say. A missing token on the record is stated as such — a protocol may have a token its record does not carry.</li>
+</ul>
+<p class="mut">Implied values are this entry's own model estimates. Nothing here is investment advice.</p>
+</section>
+</main>
+<footer id="foot"></footer>
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
